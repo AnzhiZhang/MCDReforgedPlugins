@@ -44,42 +44,45 @@ Authorization: Bearer <token>
 | 字段 | 类型 | 说明 |
 | - | - | - |
 | `command` | `string` | 要执行的 MCDR 命令 |
-| `timeout` | `int` | 等待回复的最长时间（ms） |
+| `timeout` | `int` | 等待回复的最长时间（ms），默认 `10000`，可为 `0` |
 
 #### 响应
 
 ```json
 {
-    "status": "ok",
-    "command": "!!MCDR status",
-    "reply": {
-        "id": 2178126035648,
-        "is_finished": false,
-        "messages": [
-            "MCDReforged version: 2.15.7",
-            "MCDR state: Running",
-            "Server state: Running",
-            "Server startup: True",
-            "Exit after server stops: True",
-            "Rcon: Offline",
-            "Plugin count: 5",
-            "Server PID: 26804",
-            "  cmd.exe: 26804",
-            "  └── java.exe: 53608",
-            "Info queue load: 0/2048",
-            "Task queue load: 0/1048576",
-            "Thread count: 13"
-        ]
-    }
+  "status": "ok",
+  "command": "!!MCDR status",
+  "reply": {
+    "id": 1,
+    "is_finished": true,
+    "messages": [
+      "MCDReforged version: 2.15.7",
+      "MCDR state: Running",
+      "Server state: Running",
+      "Server startup: True",
+      "Exit after server stops: True",
+      "Rcon: Offline",
+      "Plugin count: 5",
+      "Server PID: 26804",
+      "  cmd.exe: 26804",
+      "  └── java.exe: 53608",
+      "Info queue load: 0/2048",
+      "Task queue load: 0/1048576",
+      "Thread count: 13"
+    ]
+  }
 }
 ```
-##### reply 获取逻辑
-- 大部分插件的命令均能正常响应：即命令回调函数正常释放了 `CommandSource`;
-- 若命令回调函数执行结束后 `CommandSource` 未被释放，则不保证能收到全部消息，且在 `timeout`毫秒后的消息会被丢弃，以下为可能的技术细节：
-  - 命令回调函数将 `CommandSource` 放到了新的线程，命令回调函数返回后仍然通过 `CommandSource.reply` 回复消息；
+
+#### reply 获取逻辑
+
+- 大部分插件的命令均能正常响应：即命令回调函数正常释放了 `CommandSource`。
+- 若命令回调函数执行结束后 `CommandSource` 未被释放，则不保证能收到全部消息，且在 `timeout` 毫秒后的消息会被丢弃，以下为可能的技术细节：
+  - 命令回调函数将 `CommandSource` 放到了新的线程，命令回调函数返回后仍然通过 `CommandSource.reply` 回复消息。
   - 命令回调函数创建了 `CommandSource` 的作用域外部的应用，如将 `CommandSource` 放到了全局列表，且后续有其他方法通过 `CommandSource.reply` 回复消息。
 
-##### reply 结构
+#### reply 结构
+
 | 字段 | 类型 | 说明 |
 | - | - | - |
 | `id` | int | 回复 ID |

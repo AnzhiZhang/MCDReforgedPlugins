@@ -1,17 +1,16 @@
 import asyncio
 import weakref
-from time import time_ns
-from typing import override, Optional
+from itertools import count
 
 from fastapi import FastAPI, HTTPException, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from mcdreforged import PluginCommandSource, RTextBase, ServerInterface
 from mcdreforged.api.types import PluginServerInterface
-from mcdreforged.plugin.type.plugin import AbstractPlugin
 from mcdreforged.utils import misc_utils
 from mcdreforged.utils.string_utils import clean_minecraft_color_code
 from mcdreforged.utils.types.message import MessageText
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing_extensions import override
 
 from .config import Config
 
@@ -20,42 +19,54 @@ bearer_scheme = HTTPBearer()
 
 __server: PluginServerInterface
 __config: Config
+__reply_counter = count(1)
 
 
-class _ReplayHolder:
+class _ReplyHolder:
     def __init__(self):
-        self.replays: list[str] = []
+        self.replies: list[str] = []
         self.done_event = asyncio.Event()
+        self.closed = False
 
 
 class FastAPICommandSource(PluginCommandSource):
-    def __init__(self, server: 'ServerInterface', plugin: Optional['AbstractPlugin'] = None):
-        self.holder = _ReplayHolder()
-        self._finalize = weakref.finalize(self, self.holder.done_event.set)
-        super().__init__(server, plugin)
+    def __init__(self, server: ServerInterface):
+        super().__init__(server)
+        self.holder = _ReplyHolder()
+        holder = self.holder
+        loop = asyncio.get_running_loop()
+
+        def set_done():
+            try:
+                loop.call_soon_threadsafe(holder.done_event.set)
+            except RuntimeError:
+                pass
+
+        self._finalize = weakref.finalize(self, set_done)
 
     @override
     def reply(self, message: MessageText, **kwargs) -> None:
-        if self.holder.done_event.is_set():
+        if self.holder.closed:
             self.get_server().logger.warning(
-                f"the fallowing reply(id: {id(self.holder.replays)}) can't reach to http response: "
+                'Reply received after HTTP response, message dropped'
             )
             misc_utils.print_text_to_console(self.get_server().logger, message)
-        self.holder.replays.append(clean_minecraft_color_code(
-            message.to_plain_text() if isinstance(message, RTextBase) else message
-        ))
-
-    @staticmethod
-    def from_server_interface(server: PluginServerInterface) -> 'FastAPICommandSource':
-        return FastAPICommandSource(server, server.get_plugin_instance(server.get_self_metadata().id))
+            return
+        message_text = (
+            message.to_plain_text()
+            if isinstance(message, RTextBase) else message
+        )
+        self.holder.replies.append(clean_minecraft_color_code(message_text))
 
 
 class ExecuteRequest(BaseModel):
     command: str
-    timeout: int = 10_000
+    timeout: int = Field(default=10000, ge=0)
 
 
-def verify_token(credentials: HTTPAuthorizationCredentials = Security(bearer_scheme)):
+def verify_token(
+        credentials: HTTPAuthorizationCredentials = Security(bearer_scheme)
+):
     if credentials.credentials != __config.token:
         raise HTTPException(status_code=401, detail="Invalid token")
     return credentials.credentials
@@ -66,39 +77,32 @@ async def execute_command(
         request: ExecuteRequest,
         _token: str = Security(verify_token),
 ):
-    time_before_execute = time_ns()
-    source = FastAPICommandSource.from_server_interface(__server)
-    holder = source.holder  # add references of holder
+    reply_id = next(__reply_counter)
+    source = FastAPICommandSource(__server)
+    holder = source.holder
     __server.execute_command(request.command, source)
-    del source  # remove source's references
+    del source
 
-    time_time_before_wait = time_ns()
-    # In normal cases, the reference count of `source` at this line has already to 0.
-    # But if the Command Callback passes `source` to another thread
-    # or put outside of Command Callback scope
-    # causing `source` not to be finalized, then the following waiting logic will be executed.
     try:
-        await asyncio.wait_for(holder.done_event.wait(), timeout=request.timeout / 1000)
+        await asyncio.wait_for(
+            holder.done_event.wait(),
+            timeout=request.timeout / 1000
+        )
     except asyncio.TimeoutError:
         __server.logger.info(
-            f"source.reply timeout, {len(holder.replays)} line(s) reply "
-            f"will be response, reply_id: {id(holder.replays)}"
+            f"source.reply timeout, {len(holder.replies)} line(s) reply "
+            f"will be response, reply_id: {reply_id}"
         )
 
-    time_before_response = time_ns()
-    __server.logger.debug(
-        f"Total cost: {(time_before_response - time_before_execute)/1_000_000}ms, "
-        f"command handler cost: {(time_time_before_wait - time_before_execute)/1_000_000}ms, "
-        f"wait cost: {(time_before_response - time_time_before_wait)/1_000_000}ms."
-    )
-
+    is_finished = holder.done_event.is_set()
+    holder.closed = True
     return {
         "status": "ok",
         "command": request.command,
         "reply": {
-            "id": id(holder.replays),
-            "is_finished": holder.done_event.is_set(),
-            "messages": holder.replays,
+            "id": reply_id,
+            "is_finished": is_finished,
+            "messages": list(holder.replies),
         }
     }
 
