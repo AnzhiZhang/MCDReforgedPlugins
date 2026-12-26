@@ -145,6 +145,18 @@ An instance of `PluginEvent` for this event is also exposed as `COLLECT_EVENT`.
 
 The plugin's status if ready to mount. If forcefully mounted, it will raise a `RuntimeError`.
 
+#### get_host
+
+Returns the host the FastAPI server is bound to.
+
+#### get_port
+
+Returns the port the FastAPI server listens on.
+
+#### get_base_url
+
+Returns `http://<host>:<port>`.
+
 #### mount
 
 Arguments:

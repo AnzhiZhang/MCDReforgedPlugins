@@ -15,10 +15,14 @@ __is_ready: bool = False
 __mcdr_server: PluginServerInterface
 __uvicorn_server: Server
 __event_loop: AbstractEventLoop
+__config: "PluginConfig"
 
 __all__ = [
     "COLLECT_EVENT",
     "is_ready",
+    "get_host",
+    "get_port",
+    "get_base_url",
     "mount",
     "unmount",
 ]
@@ -55,7 +59,7 @@ def fastapi_main_thread(host: str, port: int):
 
 
 def on_load(server: PluginServerInterface, old):
-    global __is_ready, __mcdr_server
+    global __is_ready, __mcdr_server, __config
 
     # mcdr init
     __mcdr_server = server
@@ -70,13 +74,13 @@ def on_load(server: PluginServerInterface, old):
     builder.register(server)
 
     # load config
-    config = server.load_config_simple(
+    __config = server.load_config_simple( # type: ignore
         "config.json",
         target_class=PluginConfig
     )
 
     # start fastapi server
-    fastapi_main_thread(config.host, config.port)
+    fastapi_main_thread(__config.host, __config.port)
     __is_ready = True
     server.logger.info("Fast API started.")
 
@@ -94,6 +98,18 @@ def command_debug_message(src: CommandSource):
 
 def is_ready() -> bool:
     return __is_ready
+
+
+def get_host() -> str:
+    return __config.host
+
+
+def get_port() -> int:
+    return __config.port
+
+
+def get_base_url() -> str:
+    return f"http://{__config.host}:{__config.port}"
 
 
 def mount(

@@ -145,6 +145,18 @@ sequenceDiagram
 
 插件准备好接受挂载的状态，如强行挂载则会抛出一个 `RuntimeError`。
 
+#### get_host
+
+返回 FastAPI 服务绑定的 host。
+
+#### get_port
+
+返回 FastAPI 服务监听的端口。
+
+#### get_base_url
+
+返回 `http://<host>:<port>`。
+
 #### mount
 
 参数：
