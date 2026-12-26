@@ -16,6 +16,7 @@ class Config(Serializable):
         'kill': 1,
         'kill_unsaved': 1,
         'action': 1,
+        'script': 1,
         'tags': 1,
         'info': 1,
         'save': 2,

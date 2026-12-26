@@ -10,6 +10,7 @@ from more_command_nodes import Position, Facing, EnumeratedText
 from bot.exceptions import *
 from bot.constants import DIMENSION
 from bot.location import Location
+from bot.script import list_custom_scripts
 
 if TYPE_CHECKING:
     from bot.plugin import Plugin
@@ -87,6 +88,23 @@ class CommandHandler:
                 )
             )
             return action_literal
+
+        def make_script_command() -> Literal:
+            script_literal = create_subcommand('script')
+            script_literal.then(
+                Text('name')
+                .suggests(bot_list(True))
+                .then(
+                    Text('script')
+                    .runs(self.__command_script)
+                    .suggests(
+                        lambda: list_custom_scripts(
+                            self.__plugin.server.get_data_folder()
+                        )
+                    )
+                )
+            )
+            return script_literal
 
         def make_tags_command() -> Literal:
             tags_literal = create_subcommand('tags')
@@ -306,6 +324,7 @@ class CommandHandler:
             .then(make_spawn_command())
             .then(make_kill_command())
             .then(make_action_command())
+            .then(make_script_command())
             .then(make_tags_command())
             .then(make_info_command())
             .then(make_save_command())
@@ -497,6 +516,27 @@ class CommandHandler:
         except IllegalActionIndexException as e:
             src.reply(RTextMCDRTranslation(
                 'bot.error.illegalActionIndex', e.index
+            ))
+
+    @new_thread('commandScript')
+    def __command_script(self, src: CommandSource, ctx: CommandContext):
+        name = self.__plugin.parse_name(ctx['name'])
+        script = ctx['script']
+
+        try:
+            self.__plugin.bot_manager.script(name, script)
+            src.reply(RTextMCDRTranslation('bot.command.script', name, script))
+        except BotNotExistsException as e:
+            src.reply(RTextMCDRTranslation('bot.error.botNotExists', e.name))
+        except BotOfflineException as e:
+            src.reply(RTextMCDRTranslation('bot.error.botOffline', e.name))
+        except ScriptNotExistsException as e:
+            src.reply(RTextMCDRTranslation(
+                'bot.error.scriptNotExists', e.script
+            ))
+        except ScriptInvalidException as e:
+            src.reply(RTextMCDRTranslation(
+                'bot.error.scriptInvalid', e.script, e.reason
             ))
 
     def __command_tag_list(self, src: CommandSource):

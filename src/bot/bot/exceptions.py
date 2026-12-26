@@ -4,6 +4,8 @@ __all__ = [
     'IllegalActionIndexException',
     'IllegalTagIndexException',
     'TagNotExistsException',
+    'ScriptNotExistsException',
+    'ScriptInvalidException',
     'BotAlreadyExistsException',
     'BotNotExistsException',
     'BotOnlineException',
@@ -41,6 +43,19 @@ class TagNotExistsException(Exception):
     def __init__(self, tag: str):
         super().__init__(f'Tag {tag} does not exists')
         self.tag = tag
+
+
+class ScriptNotExistsException(Exception):
+    def __init__(self, script: str):
+        super().__init__(f'Script {script} does not exists')
+        self.script = script
+
+
+class ScriptInvalidException(Exception):
+    def __init__(self, script: str, reason: str):
+        super().__init__(f'Script {script} is invalid: {reason}')
+        self.script = script
+        self.reason = reason
 
 
 class BotException(Exception):

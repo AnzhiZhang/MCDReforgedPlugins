@@ -21,6 +21,8 @@
 
 `!!bot action <name> [index|action]` 执行假人动作
 
+`!!bot script <name> <script>` 对假人执行自定义脚本
+
 `!!bot tags` 查看可用标签
 
 `!!bot tags <tag> spawn/kill` 上线/下线带有标签的假人
@@ -92,10 +94,14 @@ flowchart TD
 
 例如：
 
-- `!!bot action Bot use once`
-- `!!bot action Bot attack interval 12`
+- `!!bot action foo use once`
+- `!!bot action foo attack interval 12`
 
 如果参数是整数，会被视为 `index`
+
+### script
+
+对在线的假人执行[自定义脚本](#自定义脚本)，例如 `!!bot script foo farm`
 
 ### tags
 
@@ -165,6 +171,10 @@ flowchart LR
     action_name --> action_name_index["&lt;index&gt;"]
     action_name --> action_name_action["&lt;action&gt;"]
 
+    start --> script(script)
+    script --> script_name("&lt;name&gt;")
+    script_name --> script_name_script["&lt;script&gt;"]
+
     start --> tags(tags)
     tags --> tags_tag["&lt;tag&gt;"]
     tags_tag --> tags_tag_spawn(spawn)
@@ -210,14 +220,24 @@ flowchart LR
 
 ## 脚本
 
-脚本由服务器管理员直接编辑，放在 `config/bot/scripts/<假人名>/` 下，目录名为假人的完整名称，例如 `bot_foo`。
+脚本为文本文件，由服务器管理员直接编辑，放在 `config/bot/scripts/` 下。每次执行时重新读取，修改后无需重载插件。
+
+### 自定义脚本
+
+所有假人共用，路径为 `config/bot/scripts/<脚本名>.txt`，使用 `!!bot script <name> <script>` 执行，无需填写 `.txt` 后缀，脚本名不能包含空格。
+
+例如，`!!bot script foo farm` 会执行 `config/bot/scripts/farm.txt`。脚本执行完毕后会回复结果，如果假人中途下线，脚本会停止。
+
+### 触发脚本
+
+为单个假人自动执行，放在 `config/bot/scripts/<假人名>/` 下，目录名为假人的完整名称，例如 `bot_foo`。
 
 | 文件 | 触发时机 |
 | - | - |
 | `spawn.txt` | 假人上线后 |
 | `before_kill.txt` | 假人下线前 |
 
-脚本在触发时读取，修改后无需重载插件。
+### 语法
 
 每行一条语句：
 
@@ -243,7 +263,7 @@ for 2
 end
 ```
 
-执行前会检查整个脚本，如果脚本有误或无法读取，会在日志中输出警告并跳过整个脚本。对于 `before_kill.txt`，假人仍会正常下线。
+执行前会检查整个脚本，如果脚本有误或无法读取，会跳过整个脚本。触发脚本会在日志中输出警告，自定义脚本会回复错误信息。对于 `before_kill.txt`，假人仍会正常下线。
 
 `wait` 和 `for` 仅支持脚本，不能用于动作列表或 `!!bot action`。
 

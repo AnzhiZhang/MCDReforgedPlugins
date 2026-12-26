@@ -1,8 +1,11 @@
 import math
+import ntpath
 import os
 import threading
 import time
 from typing import Callable, Iterator, List, NamedTuple, Union
+
+from bot.exceptions import *
 
 SCRIPTS_FOLDER_NAME = 'scripts'
 SPAWN_TRIGGER = 'spawn'
@@ -33,7 +36,7 @@ Step = Union[Action, Wait, Loop]
 
 def get_script_path(data_folder: str, bot_name: str, trigger: str) -> str:
     """
-    Get the path of a script file.
+    Get the path of a trigger script file of a bot.
     :param data_folder: Data folder of the plugin.
     :param bot_name: Full name of the bot.
     :param trigger: Trigger name.
@@ -42,6 +45,56 @@ def get_script_path(data_folder: str, bot_name: str, trigger: str) -> str:
     return os.path.join(
         data_folder, SCRIPTS_FOLDER_NAME, bot_name, f'{trigger}.txt'
     )
+
+
+def is_valid_script_name(script: str) -> bool:
+    """
+    Check if a custom script name is a plain file name.
+    :param script: Script name.
+    """
+    # ntpath handles slashes, backslashes and drive letters on any platform
+    return script not in ('', '.', '..') and ntpath.basename(script) == script
+
+
+def list_custom_scripts(data_folder: str) -> List[str]:
+    """
+    List custom scripts in the global scripts folder.
+    :param data_folder: Data folder of the plugin.
+    :return: Sorted script names that can be used in the command.
+    """
+    try:
+        with os.scandir(os.path.join(data_folder, SCRIPTS_FOLDER_NAME)) as it:
+            names = [
+                entry.name[:-len('.txt')] for entry in it
+                if entry.name.endswith('.txt') and entry.is_file()
+            ]
+    except OSError:
+        return []
+    # the command argument can not contain spaces
+    return sorted(
+        name for name in names
+        if is_valid_script_name(name) and ' ' not in name
+    )
+
+
+def load_custom_script(data_folder: str, script: str) -> List[Step]:
+    """
+    Read and parse a custom script in the global scripts folder.
+    :param data_folder: Data folder of the plugin.
+    :param script: Script name.
+    :return: A list of steps.
+    :raises ScriptNotExistsException: If the script does not exist.
+    :raises ScriptInvalidException: If the script is invalid or unreadable.
+    """
+    path = os.path.join(data_folder, SCRIPTS_FOLDER_NAME, f'{script}.txt')
+    if not is_valid_script_name(script) or not os.path.isfile(path):
+        raise ScriptNotExistsException(script)
+    try:
+        return parse_script(__read_script(path))
+    except FileNotFoundError:
+        raise ScriptNotExistsException(script)
+    except (OSError, ValueError) as e:
+        raise ScriptInvalidException(script, str(e))
 
 
 def parse_script(text: str) -> List[Step]:
@@ -113,6 +166,12 @@ def __parse_for(line_number: int, args: List[str]) -> int:
     return count
 
 
+def __read_script(path: str) -> str:
+    # utf-8-sig also accepts files with BOM
+    with open(path, encoding='utf-8-sig') as f:
+        return f.read()
+
+
 def load_script(path: str) -> List[Step]:
     """
     Read and parse a script file.
@@ -120,9 +179,7 @@ def load_script(path: str) -> List[Step]:
     :return: A list of steps, empty if the file does not exist.
     """
     try:
-        # utf-8-sig also accepts files with BOM
-        with open(path, encoding='utf-8-sig') as f:
-            text = f.read()
+        text = __read_script(path)
     except FileNotFoundError:
         return []
     return parse_script(text)
@@ -141,17 +198,19 @@ def execute_script(
         steps: List[Step],
         run_action: Callable[[str], None],
         is_active: Callable[[], bool]
-) -> None:
+) -> bool:
     """
     Execute a parsed script, blocks until it is finished.
     :param steps: Steps of the script.
     :param run_action: Function to run an action.
     :param is_active: Checked before each step, stop the script if it is False.
+    :return: True if the script is finished, False if it is stopped.
     """
     for step in __iter_steps(steps):
         if not is_active():
-            return
+            return False
         if isinstance(step, Wait):
             time.sleep(step.seconds)
         else:
             run_action(step.command)
+    return True

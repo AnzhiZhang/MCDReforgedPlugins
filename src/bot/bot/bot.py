@@ -109,6 +109,10 @@ class Bot:
         return self.__saved
 
     @property
+    def session(self):
+        return self.__session
+
+    @property
     def saving_data(self) -> Dict[str, Any]:
         """
         Get data used to save to file.
@@ -262,7 +266,7 @@ class Bot:
             self.__run_script(BEFORE_KILL_TRIGGER, session)
 
             # bot left while the script was running
-            if not self.__is_active(session):
+            if not self.is_active(session):
                 return
 
             # auto update location
@@ -276,7 +280,7 @@ class Bot:
         finally:
             self.__kill_lock.release()
 
-    def __is_active(self, session: int) -> bool:
+    def is_active(self, session: int) -> bool:
         """
         Check if the bot is still online since the given session.
         :param session: Session number.
@@ -296,7 +300,7 @@ class Bot:
             execute_script(
                 load_script(path),
                 self.run_action,
-                lambda: self.__is_active(session)
+                lambda: self.is_active(session)
             )
         except Exception as e:
             self.__server.logger.warning(

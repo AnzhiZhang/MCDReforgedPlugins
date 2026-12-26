@@ -21,6 +21,8 @@
 
 `!!bot action <name> [index|action]` Execute bot action(s)
 
+`!!bot script <name> <script>` Run a custom script on bot
+
 `!!bot tags` View available tags
 
 `!!bot tags <tag> spawn/kill` Spawn/kill bot(s) with tag
@@ -92,10 +94,14 @@ Execute bot action(s)
 
 Examples:
 
-- `!!bot action Bot use once`
-- `!!bot action Bot attack interval 12`
+- `!!bot action foo use once`
+- `!!bot action foo attack interval 12`
 
 If the argument is an integer, it is treated as `index`
+
+### script
+
+Run a [custom script](#custom-scripts) on an online bot, e.g. `!!bot script foo farm`
 
 ### tags
 
@@ -165,6 +171,10 @@ flowchart LR
     action_name --> action_name_index["&lt;index&gt;"]
     action_name --> action_name_action["&lt;action&gt;"]
 
+    start --> script(script)
+    script --> script_name("&lt;name&gt;")
+    script_name --> script_name_script["&lt;script&gt;"]
+
     start --> tags(tags)
     tags --> tags_tag["&lt;tag&gt;"]
     tags_tag --> tags_tag_spawn(spawn)
@@ -210,14 +220,24 @@ flowchart LR
 
 ## Script
 
-Scripts are edited by server admins as text files under `config/bot/scripts/<bot_name>/`. The directory name is the full bot name, e.g. `bot_foo`.
+Scripts are text files edited by server admins under `config/bot/scripts/`. They are read on each run, changes take effect without reloading the plugin.
+
+### Custom scripts
+
+Shared by all bots, located at `config/bot/scripts/<script>.txt`. Run with `!!bot script <name> <script>`, without the `.txt` extension. Script names cannot contain spaces.
+
+For example, `!!bot script foo farm` runs `config/bot/scripts/farm.txt`. The result is replied when the script finishes. The script stops if the bot goes offline.
+
+### Trigger scripts
+
+Run automatically for a single bot, located in `config/bot/scripts/<bot_name>/`. The directory name is the full bot name, e.g. `bot_foo`.
 
 | File | When |
 | - | - |
 | `spawn.txt` | After bot spawns |
 | `before_kill.txt` | Before bot is killed |
 
-Scripts are read when triggered, changes take effect without reloading the plugin.
+### Syntax
 
 One statement per line:
 
@@ -243,7 +263,7 @@ for 2
 end
 ```
 
-The whole script is checked before running. If it is invalid or cannot be read, a warning is logged and the entire script is skipped. For `before_kill.txt`, the bot will still be killed as usual.
+The whole script is checked before running. If it is invalid or cannot be read, the entire script is skipped, with a warning logged for trigger scripts or an error replied for custom scripts. For `before_kill.txt`, the bot will still be killed as usual.
 
 `wait` and `for` only work in scripts, not in stored actions or `!!bot action`.
 

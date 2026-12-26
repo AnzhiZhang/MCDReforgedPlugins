@@ -7,6 +7,7 @@ bot.help.content: |
   §6!!bot spawn <name> §7Spawn bot
   §6!!bot kill <name> §7Kill bot
   §6!!bot action <name> [index|action] §7Execute bot action(s)
+  §6!!bot script <name> <script> §7Run a custom script on bot
   §6!!bot tags §7View available tags
   §6!!bot tags <tag> spawn/kill §7Spawn/kill bot(s) with tag
   §6!!bot info <name> §7View bot info
@@ -19,6 +20,8 @@ bot.error.illegalListIndex: §cError list index §6{0}§c！
 bot.error.illegalActionIndex: §cError action index §6{0}§c！
 bot.error.illegalTagIndex: §cError tag index §6{0}§c！
 bot.error.tagNotExists: §cTag §6{0} §cdoes not exists!
+bot.error.scriptNotExists: §cScript §6{0} §cdoes not exists!
+bot.error.scriptInvalid: '§cScript §6{0} §cis invalid: {1}'
 bot.error.botAlreadyExists: §cBot §6{0} §cis already exists!
 bot.error.botNotExists: §cBot §6{0} §cis not exists!
 bot.error.botOnline: §cBot §6{0} §cis already online!
@@ -28,6 +31,7 @@ bot.error.botNotSaved: §cBot §6{0} is not saved!
 bot.command.spawned: §aBot §6{0} §aspawned
 bot.command.killed: §aBot §6{0} §akilled
 bot.command.action: §aBot §6{0} §aactions run
+bot.command.script: §aBot §6{0} §afinished script §6{1}
 bot.command.tag.spawnButton: §aClick to spawn all bots
 bot.command.tag.killButton: §eClick to kill all bots
 bot.command.tag.listButton: §7Click to list all bots

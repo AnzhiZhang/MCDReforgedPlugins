@@ -8,6 +8,7 @@ from bot.bot import Bot
 from bot.exceptions import *
 from bot.location import Location
 from bot.constants import DATA_FILE_NAME, BIN_FILE_NAME
+from bot.script import execute_script, load_custom_script
 
 if TYPE_CHECKING:
     from bot.plugin import Plugin
@@ -270,6 +271,31 @@ class BotManager:
                 raise BotOfflineException(name)
         else:
             raise BotNotExistsException(name)
+
+    def script(self, name: str, script: str) -> Bot:
+        """
+        Run a custom script on a bot, blocks until it is finished.
+        :param name: Name of the bot.
+        :param script: Name of the script.
+        """
+        bot = self.get_bot(name)
+        session = bot.session
+        if not bot.online:
+            raise BotOfflineException(name)
+
+        # Online bots are kept from the previous plugin module on reload, so
+        # they still use the old Bot class. Load and execute the script here,
+        # not as a method on Bot, so old Bot instances can still run it.
+        finished = execute_script(
+            load_custom_script(self.__plugin.server.get_data_folder(), script),
+            bot.run_action,
+            lambda: bot.is_active(session)
+        )
+
+        # bot left while the script was running
+        if not finished:
+            raise BotOfflineException(name)
+        return bot
 
     def save(
             self,
