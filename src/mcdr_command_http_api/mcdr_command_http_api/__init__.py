@@ -74,7 +74,7 @@ def execute_command(
     __server.execute_command(request.command, source)
     del source
 
-    if not holder.done.wait(request.timeout / 1000):
+    if request.timeout > 0 and not holder.done.wait(request.timeout / 1000):
         __server.logger.info(
             f"source.reply timeout, {len(holder.replies)} line(s) reply "
             f"will be response, reply_id: {reply_id}"
