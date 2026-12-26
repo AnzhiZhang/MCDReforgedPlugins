@@ -208,6 +208,66 @@ flowchart LR
     config_name_tags --> config_name_tags_clear[clear]
 ```
 
+## 脚本
+
+脚本可以在假人上线后或下线前自动执行一系列动作。脚本是由服务器管理员直接编辑的文本文件，没有用于编辑脚本的指令。
+
+每个假人在插件数据目录中有独立的文件夹：
+
+```text
+config/bot/scripts/
+└── bot_foo/
+    ├── spawn.txt
+    └── before_kill.txt
+```
+
+文件夹名为假人的完整名称，包含前缀和后缀，全部小写，例如 `bot_foo`。文件夹和文件需要自行创建，使用 UTF-8 编码。如果重命名了假人，需要同时重命名对应的文件夹。
+
+每次触发时都会重新读取脚本，修改后无需重载插件即可生效。文件不存在则跳过。
+
+### 触发条件
+
+| 文件 | 触发时机 |
+| - | - |
+| `spawn.txt` | 假人上线，且 `post_join_delay`、游戏模式和 `autoRunActions` 处理完成后 |
+| `before_kill.txt` | 通过插件下线假人时，在更新位置（`autoUpdate`）和下线之前 |
+
+`before_kill.txt` 执行完毕（包括所有等待和循环）后才会下线假人，在此期间重复的下线请求会被忽略。如果假人以其他方式离开，例如死亡、`/player <name> kill` 或服务器关闭，则不会执行该脚本。
+
+假人离线后脚本会停止执行。`before_kill.txt` 不会中止正在执行的 `spawn.txt`，两者会同时执行，直到假人下线。
+
+### 语法
+
+每行一条语句：
+
+| 语句 | 说明 |
+| - | - |
+| `<action>` | 执行动作，等同于执行 `/player <name> <action>` |
+| `wait <seconds>` | 等待若干秒，可以是整数或小数，不能为负数 |
+| `for <count>` ... `end` | 重复执行中间的语句，`count` 必须为正整数，可以嵌套 |
+| `# <comment>` | 注释，必须独占一行 |
+
+空行和行首空格会被忽略，关键字均为小写。
+
+例如：
+
+```text
+# 使用物品 3 次，然后跳跃 2 次，并将以上全部重复一遍
+for 2
+    for 3
+        use once
+        wait 0.5
+    end
+    jump once
+    wait 1
+    jump once
+end
+```
+
+执行前会检查整个脚本，如果脚本有误或无法读取，会在日志中输出警告并跳过整个脚本。对于 `before_kill.txt`，假人仍会正常下线。
+
+`wait` 和 `for` 仅可在脚本中使用，不适用于保存的动作和 `!!bot action`。
+
 ## 配置
 
 ### gamemode

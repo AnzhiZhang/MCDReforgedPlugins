@@ -1,3 +1,4 @@
+import threading
 import time
 from typing import TYPE_CHECKING, List, Dict, Any
 
@@ -5,6 +6,13 @@ from mcdreforged.api.decorator import new_thread
 
 from bot.exceptions import *
 from bot.location import Location
+from bot.script import (
+    BEFORE_KILL_TRIGGER,
+    SPAWN_TRIGGER,
+    execute_script,
+    get_script_path,
+    load_script
+)
 
 if TYPE_CHECKING:
     from bot.plugin import Plugin
@@ -48,6 +56,9 @@ class Bot:
         self.__mc_name: str = ''
         self.__online: bool = False
         self.__saved: bool = False
+
+        self.__session: int = 0
+        self.__kill_lock = threading.Lock()
 
     @property
     def name(self):
@@ -212,6 +223,8 @@ class Bot:
         self.__mc_name = mc_name
 
         # update online status
+        self.__session += 1
+        session = self.__session
         self.set_online(True)
 
         # delay
@@ -228,12 +241,30 @@ class Bot:
         if self.auto_run_actions:
             self.run_actions()
 
+        # spawn script
+        self.__run_script(SPAWN_TRIGGER, session)
+
     @new_thread('killBot')
     def kill(self) -> None:
         """
         Kill the bot.
         """
-        if self.__online:
+        # ignore if it is already being killed, the script may take a while
+        if not self.__kill_lock.acquire(blocking=False):
+            return
+
+        try:
+            if not self.__online:
+                raise BotOfflineException(self.name)
+
+            # before kill script
+            session = self.__session
+            self.__run_script(BEFORE_KILL_TRIGGER, session)
+
+            # bot left while the script was running
+            if not self.__is_active(session):
+                return
+
             # auto update location
             if self.auto_update:
                 self.set_location(self.__plugin.get_location(self.mc_name))
@@ -242,8 +273,35 @@ class Bot:
             # kill
             self.set_online(False)
             self.__server.execute(f'player {self.mc_name} kill')
-        else:
-            raise BotOfflineException(self.name)
+        finally:
+            self.__kill_lock.release()
+
+    def __is_active(self, session: int) -> bool:
+        """
+        Check if the bot is still online since the given session.
+        :param session: Session number.
+        """
+        return self.__online and self.__session == session
+
+    def __run_script(self, trigger: str, session: int) -> None:
+        """
+        Run the script of a trigger, log a warning if it failed.
+        :param trigger: Trigger name.
+        :param session: Session number, stop the script when it is over.
+        """
+        path = get_script_path(
+            self.__server.get_data_folder(), self.name, trigger
+        )
+        try:
+            execute_script(
+                load_script(path),
+                self.run_action,
+                lambda: self.__is_active(session)
+            )
+        except Exception as e:
+            self.__server.logger.warning(
+                f'Failed to run script "{path}" of bot "{self.name}": {e}'
+            )
 
     def run_action(self, action: str) -> None:
         """
