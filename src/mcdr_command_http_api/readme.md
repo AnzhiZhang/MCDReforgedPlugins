@@ -37,14 +37,14 @@ Authorization: Bearer <token>
 ```json
 {
   "command": "!!MCDR status",
-  "timeout": 10000
+  "timeout": 2000
 }
 ```
 
 | 字段 | 类型 | 说明 |
 | - | - | - |
 | `command` | `string` | 要执行的 MCDR 命令 |
-| `timeout` | `int` | 等待回复的最长时间（ms），默认 `2000`；为 `0` 时不等待，直接返回已收集的回复 |
+| `timeout` | `int` | 等待回复的最长时间（ms），默认 `2000`，为 `0` 时不等待，直接返回已收集的回复 |
 
 #### 响应
 
@@ -54,7 +54,7 @@ Authorization: Bearer <token>
   "command": "!!MCDR status",
   "reply": {
     "id": 1,
-    "is_finished": true,
+    "is_finished": false,
     "messages": [
       "MCDReforged version: 2.15.7",
       "MCDR state: Running",
@@ -74,9 +74,10 @@ Authorization: Bearer <token>
 }
 ```
 
-#### reply 获取逻辑
+#### reply 收集逻辑
 
 - 大部分插件的命令均能正常响应：即命令回调函数正常释放了 `CommandSource`。
+- 当 `timeout` 为 `0` 时不等待，但如果命令执行完时 `CommandSource` 已释放，`reply.is_finished` 仍为 `true`。
 - 若命令回调函数执行结束后 `CommandSource` 未被释放，则不保证能收到全部消息，且在 `timeout` 毫秒后的消息会被丢弃，以下为可能的技术细节：
   - 命令回调函数将 `CommandSource` 放到了新的线程，命令回调函数返回后仍然通过 `CommandSource.reply` 回复消息。
   - 命令回调函数创建了 `CommandSource` 的作用域外部的应用，如将 `CommandSource` 放到了全局列表，且后续有其他方法通过 `CommandSource.reply` 回复消息。
@@ -86,7 +87,7 @@ Authorization: Bearer <token>
 | 字段 | 类型 | 说明 |
 | - | - | - |
 | `id` | int | 回复 ID |
-| `is_finished` | bool | 是否返回了命令的全部回复，true: 一定得收集了全部回复，false: 不保证回复完整性 |
+| `is_finished` | bool | 是否返回了命令的全部回复。`true` 表示一定已收集全部回复，`false` 表示不保证回复完整性 |
 | `messages` | list[str] | 回复消息 |
 
 #### 错误码
