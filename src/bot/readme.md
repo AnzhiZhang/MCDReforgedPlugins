@@ -210,46 +210,25 @@ flowchart LR
 
 ## Script
 
-Scripts run a sequence of actions automatically when a bot spawns or before it is killed. They are text files edited by server admins directly, there is no command to edit them.
-
-Each bot has its own directory in the data directory of the plugin:
-
-```text
-config/bot/scripts/
-└── bot_foo/
-    ├── spawn.txt
-    └── before_kill.txt
-```
-
-The directory name is the full name of the bot, including the prefix and suffix, in lowercase, e.g. `bot_foo`. Create the directories and files yourself, and use UTF-8 encoding. If a bot is renamed, rename its directory as well.
-
-Scripts are read again on every trigger, so changes take effect without reloading the plugin. Missing files are skipped.
-
-### Triggers
+Scripts are edited by server admins as text files under `config/bot/scripts/<bot_name>/`. The directory name is the full bot name, e.g. `bot_foo`.
 
 | File | When |
 | - | - |
-| `spawn.txt` | After the bot is online, and `post_join_delay`, game mode and `autoRunActions` are processed |
-| `before_kill.txt` | When the bot is being killed by the plugin, before updating its location (`autoUpdate`) and going offline |
+| `spawn.txt` | After bot spawns |
+| `before_kill.txt` | Before bot is killed |
 
-The bot is killed only after `before_kill.txt` finishes, including all waits and loops. Further kill requests are ignored in the meantime. It does not run if the bot leaves in other ways, such as death, `/player <name> kill` or server stop.
-
-A script stops if the bot goes offline. A running `spawn.txt` is not stopped by `before_kill.txt`, they run at the same time until the bot is killed.
-
-### Syntax
+Scripts are read when triggered, changes take effect without reloading the plugin.
 
 One statement per line:
 
 | Statement | Description |
 | - | - |
-| `<action>` | Execute an action, equivalent to `/player <name> <action>` |
-| `wait <seconds>` | Wait for some seconds, integer or decimal, cannot be negative |
-| `for <count>` ... `end` | Repeat the lines in between, `count` must be a positive integer, can be nested |
-| `# <comment>` | Comment, must be on its own line |
+| `<action>` | Run action, same as `/player <name> <action>` |
+| `wait <seconds>` | Wait some seconds, decimals allowed |
+| `for <count>` ... `end` | Repeat lines, `count` must be a positive integer, can be nested |
+| `# ...` | Comment |
 
-Blank lines and leading spaces are ignored. Keywords are in lowercase.
-
-Example:
+Blank lines and leading spaces are ignored. Keywords are lowercase. Example:
 
 ```text
 # Use the item 3 times, then jump twice, and repeat all of them
@@ -264,9 +243,9 @@ for 2
 end
 ```
 
-The whole script is checked before running. If it is invalid or cannot be read, a warning is logged and the entire script is skipped, the bot will still be killed as usual for `before_kill.txt`.
+The whole script is checked before running. If it is invalid or cannot be read, a warning is logged and the entire script is skipped. For `before_kill.txt`, the bot will still be killed as usual.
 
-`wait` and `for` are only available in scripts, not in stored actions or `!!bot action`.
+`wait` and `for` only work in scripts, not in stored actions or `!!bot action`.
 
 ## Config
 
