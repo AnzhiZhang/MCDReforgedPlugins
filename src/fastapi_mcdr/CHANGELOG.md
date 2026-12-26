@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/fastapi_mcdr-v2.0.0...fastapi_mcdr-v2.1.0) (2026-12-26)
+
+
+### Features
+
+* **fastapi_mcdr:** expose runtime host, port and base url ([f3d8c2a](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/f3d8c2a2105055b04e03e325188495e85476f860)), closes [#310](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/310)
+
 ## [2.0.0](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/fastapi_mcdr-v1.0.0...fastapi_mcdr-v2.0.0) (2024-09-14)
 
 
