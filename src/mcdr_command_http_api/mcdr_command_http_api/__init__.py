@@ -1,7 +1,16 @@
+import threading
+import weakref
+from itertools import count
+
 from fastapi import FastAPI, HTTPException, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from mcdreforged import PluginCommandSource, RTextBase, ServerInterface
 from mcdreforged.api.types import PluginServerInterface
-from pydantic import BaseModel
+from mcdreforged.utils import misc_utils
+from mcdreforged.utils.string_utils import clean_minecraft_color_code
+from mcdreforged.utils.types.message import MessageText
+from pydantic import BaseModel, Field
+from typing_extensions import override
 
 from .config import Config
 
@@ -10,25 +19,78 @@ bearer_scheme = HTTPBearer()
 
 __server: PluginServerInterface
 __config: Config
+__reply_counter = count(1)
+
+
+class _ReplyHolder:
+    def __init__(self):
+        self.replies: list[str] = []
+        self.done = threading.Event()
+        self.closed = False
+
+
+class FastAPICommandSource(PluginCommandSource):
+    def __init__(self, server: ServerInterface):
+        super().__init__(server)
+        self.holder = _ReplyHolder()
+        self._finalize = weakref.finalize(self, self.holder.done.set)
+
+    @override
+    def reply(self, message: MessageText, **kwargs) -> None:
+        if self.holder.closed:
+            self.get_server().logger.warning(
+                'Reply received after HTTP response, message dropped'
+            )
+            misc_utils.print_text_to_console(self.get_server().logger, message)
+            return
+        message_text = (
+            message.to_plain_text()
+            if isinstance(message, RTextBase) else message
+        )
+        self.holder.replies.append(clean_minecraft_color_code(message_text))
 
 
 class ExecuteRequest(BaseModel):
     command: str
+    timeout: int = Field(default=2000, ge=0)
 
 
-def verify_token(credentials: HTTPAuthorizationCredentials = Security(bearer_scheme)):
+def verify_token(
+        credentials: HTTPAuthorizationCredentials = Security(bearer_scheme)
+):
     if credentials.credentials != __config.token:
         raise HTTPException(status_code=401, detail="Invalid token")
     return credentials.credentials
 
 
 @app.post("/execute")
-async def execute_command(
+def execute_command(
         request: ExecuteRequest,
         _token: str = Security(verify_token),
 ):
-    __server.execute_command(request.command)
-    return {"status": "ok", "command": request.command}
+    reply_id = next(__reply_counter)
+    source = FastAPICommandSource(__server)
+    holder = source.holder
+    __server.execute_command(request.command, source)
+    del source
+
+    if request.timeout > 0 and not holder.done.wait(request.timeout / 1000):
+        __server.logger.info(
+            f"source.reply timeout, {len(holder.replies)} line(s) reply "
+            f"will be response, reply_id: {reply_id}"
+        )
+
+    is_finished = holder.done.is_set()
+    holder.closed = True
+    return {
+        "status": "ok",
+        "command": request.command,
+        "reply": {
+            "id": reply_id,
+            "is_finished": is_finished,
+            "messages": list(holder.replies),
+        }
+    }
 
 
 def on_load(server: PluginServerInterface, prev_module):
