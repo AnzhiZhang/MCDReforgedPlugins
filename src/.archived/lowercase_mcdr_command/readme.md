@@ -2,7 +2,7 @@
 # Lowercase MCDR Command
 
 > [!IMPORTANT]
-> This plugin is archived, please use [Command Aliases](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/src/command_aliases) instead.
+> This plugin is archived, please use [Command Aliases](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/command_aliases) instead.
 
 > 小写的 MCDR 指令
 

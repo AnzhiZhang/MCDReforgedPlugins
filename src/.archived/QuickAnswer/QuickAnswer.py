@@ -10,7 +10,7 @@ PLUGIN_METADATA = {
     'name': 'QuickAnswer',
     'description': 'Quick answerr some math questions',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/QuickAnswer',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/QuickAnswer',
     'dependencies': {
         'vault': '*'
     }

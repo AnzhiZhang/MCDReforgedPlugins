@@ -15,7 +15,7 @@ PLUGIN_METADATA = {
     'name': 'vault',
     'description': 'vault',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/vault',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/vault',
     'dependencies': {
         'database_api': '*'
     }

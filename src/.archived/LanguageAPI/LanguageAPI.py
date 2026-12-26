@@ -7,7 +7,7 @@ PLUGIN_METADATA = {
     'name': 'LanguageAPI',
     'description': 'Language API',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/LanguageAPI'
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/LanguageAPI'
 }
 
 

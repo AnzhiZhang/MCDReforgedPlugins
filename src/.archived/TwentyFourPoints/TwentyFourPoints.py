@@ -12,7 +12,7 @@ PLUGIN_METADATA = {
     'name': 'TwentyFourPoints',
     'description': 'Twenty-four points game',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/TwentyFourPoints',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/TwentyFourPoints',
     'dependencies': {
         'vault': '*'
     }

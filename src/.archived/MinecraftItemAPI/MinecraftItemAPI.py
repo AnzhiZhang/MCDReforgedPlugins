@@ -8,7 +8,7 @@ PLUGIN_METADATA = {
     'name': 'MinecraftItemAPI',
     'description': 'Minecraft Item API',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/MinecraftItemAPI'
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/MinecraftItemAPI'
 }
 
 # TODO LIST

@@ -10,7 +10,7 @@ PLUGIN_METADATA = {
     'name': 'MapcrafterRender',
     'description': 'User command to make new Mapcrafter.',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/MapcrafterRender'
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/MapcrafterRender'
 }
 mapcrafter_path = 'mapcrafter'
 output_path = ''

@@ -6,7 +6,7 @@
 
 | 插件 | 版本 |
 | - | - |
-| [fastapi_mcdr](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/src/fastapi_mcdr) | \>=2.0.0 |
+| [fastapi_mcdr](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/fastapi_mcdr) | \>=2.0.0 |
 
 ## 配置
 

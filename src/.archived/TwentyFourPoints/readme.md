@@ -4,7 +4,7 @@
 
 ## 环境要求
 
-- [vault](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/vault)
+- [vault](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/vault)
 
 ## 使用
 

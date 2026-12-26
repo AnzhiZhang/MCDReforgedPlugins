@@ -7,7 +7,7 @@
     "zh_cn": "提供 HTTP 调用 MCDR 命令的接口"
   },
   "author": "Andy Zhang",
-  "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/src/mcdr_command_http_api",
+  "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/mcdr_command_http_api",
   "dependencies": {
     "fastapi_mcdr": "2.0.0"
   }

@@ -8,7 +8,7 @@ PLUGIN_METADATA = {
     'name': 'JsonDataAPI',
     'description': 'Json data API for plugin save data',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/JsonDataAPI'
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/JsonDataAPI'
 }
 
 

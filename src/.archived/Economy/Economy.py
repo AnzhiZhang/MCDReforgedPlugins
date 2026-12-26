@@ -11,7 +11,7 @@ PLUGIN_METADATA = {
     'name': 'Economy',
     'description': 'Economy plugin',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/Economy',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/Economy',
     'dependencies': {
         'vault': '*',
         'config_api': '*'

@@ -10,7 +10,7 @@
     "Andy Zhang",
     "Aimerny"
   ],
-  "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/src/qq_api",
+  "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/qq_api",
   "dependencies": {
     "im_api": "^0.0.1",
     "online_player_api": "^1.0.0"

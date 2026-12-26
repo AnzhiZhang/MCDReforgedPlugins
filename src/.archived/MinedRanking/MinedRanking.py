@@ -13,7 +13,7 @@ PLUGIN_METADATA = {
     'name': 'MinedRanking',
     'description': 'Set mined ranking on scoreboard',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/MinedRanking',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/MinedRanking',
     'dependencies': {
         'config_api': '*'
     }

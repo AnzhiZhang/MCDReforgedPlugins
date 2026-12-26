@@ -14,7 +14,7 @@ PLUGIN_METADATA = {
     'name': 'SinglePlayerSleep',
     'description': 'Allowed single sleep in server to skip night',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/SinglePlayerSleep',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/SinglePlayerSleep',
     'dependencies': {
         'minecraft_data_api': '*',
         'config_api': '*'

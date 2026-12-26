@@ -1,6 +1,6 @@
 # 开发文档
 
-[示例模范插件QQChat](https://github.com/zhang-anzhi/MCDReforgedPlugins/tree/master/QQChat)
+[示例模范插件QQChat](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/QQChat)
 
 ## 事件
 

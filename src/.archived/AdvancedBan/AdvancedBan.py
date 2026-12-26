@@ -21,7 +21,7 @@ PLUGIN_METADATA = {
     'name': 'AdvancedBan',
     'description': 'A player manage plugin',
     'author': 'Andy Zhang',
-    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/AdvancedBan',
+    'link': 'https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/AdvancedBan',
     'dependencies': {
         'json_data_api': '*'
     }

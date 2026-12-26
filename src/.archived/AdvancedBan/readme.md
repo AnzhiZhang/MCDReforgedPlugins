@@ -6,7 +6,7 @@
 
 ## 前置插件
 
-[JsonDataAPI](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/.archived/JsonDataAPI)
+[JsonDataAPI](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/.archived/JsonDataAPI)
 
 ## 使用方法
 
