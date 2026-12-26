@@ -21,7 +21,7 @@
 
 ### server
 
-MCDReforged的 `server` 对象, 推荐阅读MCDR的 [开发文档](https://github.com/Fallen-Breath/MCDReforged/blob/master/doc/plugin_cn.md#server)
+MCDReforged的 `server` 对象, 推荐阅读MCDR的 [开发文档](https://github.com/MCDReforged/MCDReforged/blob/master/doc/plugin_cn.md#server)
 
 ### info
 

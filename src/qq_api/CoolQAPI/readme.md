@@ -5,9 +5,9 @@
 
 ---
 
-> [MCDReforged](https://github.com/Fallen-Breath/MCDReforged) 的QQ开发API
+> [MCDReforged](https://github.com/MCDReforged/MCDReforged) 的QQ开发API
 >
-> 事件功能参考了 [MCDReforged](https://github.com/Fallen-Breath/MCDReforged) 的插件加载
+> 事件功能参考了 [MCDReforged](https://github.com/MCDReforged/MCDReforged) 的插件加载
 
 ## 环境要求
 
