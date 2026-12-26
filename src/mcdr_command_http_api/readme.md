@@ -44,7 +44,7 @@ Authorization: Bearer <token>
 | 字段 | 类型 | 说明 |
 | - | - | - |
 | `command` | `string` | 要执行的 MCDR 命令 |
-| `timeout` | `int` | 等待回复的最长时间（ms），默认 `10000`，可为 `0` |
+| `timeout` | `int` | 等待回复的最长时间（ms），默认 `2000`，可为 `0` |
 
 #### 响应
 

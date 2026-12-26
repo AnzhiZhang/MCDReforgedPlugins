@@ -1,4 +1,4 @@
-import asyncio
+import threading
 import weakref
 from itertools import count
 
@@ -25,7 +25,7 @@ __reply_counter = count(1)
 class _ReplyHolder:
     def __init__(self):
         self.replies: list[str] = []
-        self.done_event = asyncio.Event()
+        self.done = threading.Event()
         self.closed = False
 
 
@@ -33,16 +33,7 @@ class FastAPICommandSource(PluginCommandSource):
     def __init__(self, server: ServerInterface):
         super().__init__(server)
         self.holder = _ReplyHolder()
-        holder = self.holder
-        loop = asyncio.get_running_loop()
-
-        def set_done():
-            try:
-                loop.call_soon_threadsafe(holder.done_event.set)
-            except RuntimeError:
-                pass
-
-        self._finalize = weakref.finalize(self, set_done)
+        self._finalize = weakref.finalize(self, self.holder.done.set)
 
     @override
     def reply(self, message: MessageText, **kwargs) -> None:
@@ -61,7 +52,7 @@ class FastAPICommandSource(PluginCommandSource):
 
 class ExecuteRequest(BaseModel):
     command: str
-    timeout: int = Field(default=10000, ge=0)
+    timeout: int = Field(default=2000, ge=0)
 
 
 def verify_token(
@@ -73,7 +64,7 @@ def verify_token(
 
 
 @app.post("/execute")
-async def execute_command(
+def execute_command(
         request: ExecuteRequest,
         _token: str = Security(verify_token),
 ):
@@ -83,18 +74,13 @@ async def execute_command(
     __server.execute_command(request.command, source)
     del source
 
-    try:
-        await asyncio.wait_for(
-            holder.done_event.wait(),
-            timeout=request.timeout / 1000
-        )
-    except asyncio.TimeoutError:
+    if not holder.done.wait(request.timeout / 1000):
         __server.logger.info(
             f"source.reply timeout, {len(holder.replies)} line(s) reply "
             f"will be response, reply_id: {reply_id}"
         )
 
-    is_finished = holder.done_event.is_set()
+    is_finished = holder.done.is_set()
     holder.closed = True
     return {
         "status": "ok",
