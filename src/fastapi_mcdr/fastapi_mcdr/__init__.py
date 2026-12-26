@@ -17,10 +17,10 @@ __uvicorn_server: Server
 __event_loop: AbstractEventLoop
 
 __all__ = [
+    "COLLECT_EVENT",
     "is_ready",
     "mount",
     "unmount",
-    "COLLECT_EVENT",
 ]
 
 COLLECT_EVENT = LiteralEvent("fastapi_mcdr.collect")
