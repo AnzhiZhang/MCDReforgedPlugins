@@ -175,3 +175,7 @@ Arguments:
 - `plugin_id`: Plugin ID.
 
 Unmount the sub-application of the specified plugin.
+
+### WebSocket
+
+To provide WebSocket endpoints in the sub-application, declare `websockets` as a dependency in your plugin to enable WebSocket support automatically.

@@ -175,3 +175,7 @@ sequenceDiagram
 - `plugin_id`：插件 id。
 
 卸载指定插件的子应用。
+
+### WebSocket
+
+如需在子应用中提供 WebSocket 接口，请在使用该子应用的插件中自行声明 `websockets` 依赖即可自动支持。
