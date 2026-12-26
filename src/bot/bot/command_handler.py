@@ -319,6 +319,9 @@ class CommandHandler:
             tags += bot.tags
         return set(tags)
 
+    def __has_permission(self, src: CommandSource, permission: str) -> bool:
+        return src.has_permission(self.__plugin.config.permissions[permission])
+
     def __command_list(self, src: CommandSource, ctx: CommandContext):
         show_online = ctx.get('online', 0) > 0
         show_saved = ctx.get('saved', 0) > 0
@@ -430,6 +433,16 @@ class CommandHandler:
     @new_thread('commandSpawn')
     def __command_spawn(self, src: CommandSource, ctx: CommandContext):
         name = self.__plugin.parse_name(ctx['name'])
+
+        # check permission for unsaved bot
+        bot = self.__plugin.bot_manager.bots.get(name)
+        if (
+                (bot is None or not bot.saved)
+                and not self.__has_permission(src, 'spawn_unsaved')
+        ):
+            src.reply(RTextMCDRTranslation('bot.error.permissionDenied'))
+            return
+
         try:
             self.__plugin.bot_manager.spawn(
                 name,
@@ -443,6 +456,16 @@ class CommandHandler:
 
     def __command_kill(self, src: CommandSource, ctx: CommandContext):
         name = self.__plugin.parse_name(ctx['name'])
+
+        # check permission for unsaved bot
+        bot = self.__plugin.bot_manager.bots.get(name)
+        if (
+                bot is not None and bot.online and not bot.saved
+                and not self.__has_permission(src, 'kill_unsaved')
+        ):
+            src.reply(RTextMCDRTranslation('bot.error.permissionDenied'))
+            return
+
         try:
             self.__plugin.bot_manager.kill(name)
             src.reply(RTextMCDRTranslation('bot.command.killed', name))
@@ -519,9 +542,18 @@ class CommandHandler:
             if tag not in self.tag_list():
                 raise TagNotExistsException(tag)
 
+            # check permission for unsaved bots
+            bots = self.__plugin.bot_manager.get_bots_by_tag(tag)
+            if (
+                    any(not bot.online and not bot.saved for bot in bots)
+                    and not self.__has_permission(src, 'spawn_unsaved')
+            ):
+                src.reply(RTextMCDRTranslation('bot.error.permissionDenied'))
+                return
+
             # spawn
             counter = 0
-            for bot in self.__plugin.bot_manager.get_bots_by_tag(tag):
+            for bot in bots:
                 if not bot.online:
                     bot.spawn()
                     counter += 1
@@ -540,9 +572,18 @@ class CommandHandler:
             if tag not in self.tag_list():
                 raise TagNotExistsException(tag)
 
-            # spawn
+            # check permission for unsaved bots
+            bots = self.__plugin.bot_manager.get_bots_by_tag(tag)
+            if (
+                    any(bot.online and not bot.saved for bot in bots)
+                    and not self.__has_permission(src, 'kill_unsaved')
+            ):
+                src.reply(RTextMCDRTranslation('bot.error.permissionDenied'))
+                return
+
+            # kill
             counter = 0
-            for bot in self.__plugin.bot_manager.get_bots_by_tag(tag):
+            for bot in bots:
                 if bot.online:
                     bot.kill()
                     counter += 1

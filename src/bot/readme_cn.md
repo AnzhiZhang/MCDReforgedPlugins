@@ -244,6 +244,11 @@ flowchart LR
 
 使用对应指令的最低权限
 
+`spawn` 和 `kill` 为对应指令的基础权限，对于已保存的假人仅需该权限。对于未保存的假人，可以设置以下额外权限：
+
+- `spawn_unsaved`：上线未保存的假人（包括通过标签上线）
+- `kill_unsaved`：下线未保存的假人（包括通过标签下线）
+
 ## FastAPI MCDR
 
 该插件支持 [FastAPI MCDR](../fastapi_mcdr) 插件（>=2.0.0），当安装 FastAPI MCDR 插件后，该插件会自动注册端点，您可以通过 FastAPI 查看接口定义。

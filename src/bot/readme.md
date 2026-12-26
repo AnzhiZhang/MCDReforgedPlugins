@@ -244,6 +244,11 @@ Delay time (seconds) for processing after bot joined. If you are using a non-van
 
 Minimum permission to use corresponding command
 
+`spawn` and `kill` are the base permissions of the corresponding commands, and are sufficient for saved bots. For unsaved bots, the following extra permissions can be configured:
+
+- `spawn_unsaved`: Spawn an unsaved bot, including spawning by tag
+- `kill_unsaved`: Kill an unsaved bot, including killing by tag
+
 ## FastAPI MCDR
 
 The plugin supports the [FastAPI MCDR](../fastapi_mcdr) plugin (>=2.0.0). After installing the FastAPI MCDR plugin, the plugin will automatically register endpoints. You can view the API definition through FastAPI.

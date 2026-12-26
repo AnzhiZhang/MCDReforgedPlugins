@@ -12,7 +12,9 @@ class Config(Serializable):
     permissions: Dict[str, int] = {
         'list': 1,
         'spawn': 1,
+        'spawn_unsaved': 1,
         'kill': 1,
+        'kill_unsaved': 1,
         'action': 1,
         'tags': 1,
         'info': 1,
