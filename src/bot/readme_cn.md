@@ -19,7 +19,7 @@
 
 `!!bot kill <name>` 下线假人
 
-`!!bot action <name> [index]` 执行假人动作
+`!!bot action <name> [index|action]` 执行假人动作
 
 `!!bot tags` 查看可用标签
 
@@ -84,7 +84,18 @@ flowchart TD
 
 执行假人动作
 
-当指定 `index` 时，执行特定动作而不是全部动作
+`!!bot action <name>` 执行保存的全部动作
+
+`!!bot action <name> <index>` 执行指定索引的已保存动作，索引从 0 开始
+
+`!!bot action <name> <action>` 直接执行动作，无需事先保存，等同于执行 `/player <name> <action>`
+
+例如：
+
+- `!!bot action Bot use once`
+- `!!bot action Bot attack interval 12`
+
+如果参数是整数，会被视为 `index`
 
 ### tags
 
@@ -152,6 +163,7 @@ flowchart LR
     start --> action(action)
     action --> action_name("&lt;name&gt;")
     action_name --> action_name_index["&lt;index&gt;"]
+    action_name --> action_name_action["&lt;action&gt;"]
 
     start --> tags(tags)
     tags --> tags_tag["&lt;tag&gt;"]

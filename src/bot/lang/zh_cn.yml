@@ -6,7 +6,7 @@ bot.help.content: |
   §6!!bot list [--index <index>] [filters]§7显示假人列表
   §6!!bot spawn <name> §7上线假人
   §6!!bot kill <name> §7下线假人
-  §6!!bot action <name> [index] §7执行假人动作
+  §6!!bot action <name> [index|action] §7执行假人动作
   §6!!bot tags §7查看可用标签
   §6!!bot tags <tag> spawn/kill §7上线/下线具有标签的假人
   §6!!bot info <name> §7查看假人信息

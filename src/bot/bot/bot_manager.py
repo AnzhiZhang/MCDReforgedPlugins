@@ -246,16 +246,25 @@ class BotManager:
         else:
             raise BotNotExistsException(name)
 
-    def action(self, name: str, index: int = None) -> Bot:
+    def action(
+            self,
+            name: str,
+            index: int = None,
+            action: str = None
+    ) -> Bot:
         """
         Run actions of a bot.
         :param name: Name of the bot.
         :param index: Index of the action.
+        :param action: Action to run directly.
         """
         if self.is_in_list(name):
             bot = self.get_bot(name)
             if bot.online:
-                bot.run_actions(index)
+                if action is not None:
+                    bot.run_action(action)
+                else:
+                    bot.run_actions(index)
                 return bot
             else:
                 raise BotOfflineException(name)

@@ -245,6 +245,13 @@ class Bot:
         else:
             raise BotOfflineException(self.name)
 
+    def run_action(self, action: str) -> None:
+        """
+        Run a single action directly.
+        :param action: Action command.
+        """
+        self.__server.execute(f'player {self.mc_name} {action}')
+
     def run_actions(self, index: int = None) -> None:
         """
         Run actions.
@@ -262,7 +269,7 @@ class Bot:
 
         # Run actions
         for action in run_actions:
-            self.__server.execute(f'player {self.mc_name} {action}')
+            self.run_action(action)
 
     def __str__(self):
         return (

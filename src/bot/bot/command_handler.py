@@ -82,7 +82,7 @@ class CommandHandler:
                 .runs(self.__command_action)
                 .suggests(bot_list(True))
                 .then(
-                    Integer('index')
+                    GreedyText('action')
                     .runs(self.__command_action)
                 )
             )
@@ -453,10 +453,19 @@ class CommandHandler:
 
     def __command_action(self, src: CommandSource, ctx: CommandContext):
         name = self.__plugin.parse_name(ctx['name'])
+        index = None
+        action = ctx.get('action')
+
+        # an integer is the index of a stored action
+        if action is not None:
+            try:
+                index = int(action)
+                action = None
+            except ValueError:
+                pass
+
         try:
-            self.__plugin.bot_manager.action(
-                name, ctx.get('index')
-            )
+            self.__plugin.bot_manager.action(name, index, action)
             src.reply(RTextMCDRTranslation('bot.command.action', name))
         except BotNotExistsException as e:
             src.reply(RTextMCDRTranslation('bot.error.botNotExists', e.name))

@@ -19,7 +19,7 @@
 
 `!!bot kill <name>` Kill bot
 
-`!!bot action <name> [index]` Execute bot action(s)
+`!!bot action <name> [index|action]` Execute bot action(s)
 
 `!!bot tags` View available tags
 
@@ -84,7 +84,18 @@ Kill bot
 
 Execute bot action(s)
 
-When `index` is specified, execute specific action(s) instead of all actions
+`!!bot action <name>` Execute all stored actions
+
+`!!bot action <name> <index>` Execute the stored action at the index, starting from 0
+
+`!!bot action <name> <action>` Execute an action directly without storing it, equivalent to `/player <name> <action>`
+
+Examples:
+
+- `!!bot action Bot use once`
+- `!!bot action Bot attack interval 12`
+
+If the argument is an integer, it is treated as `index`
 
 ### tags
 
@@ -152,6 +163,7 @@ flowchart LR
     start --> action(action)
     action --> action_name("&lt;name&gt;")
     action_name --> action_name_index["&lt;index&gt;"]
+    action_name --> action_name_action["&lt;action&gt;"]
 
     start --> tags(tags)
     tags --> tags_tag["&lt;tag&gt;"]

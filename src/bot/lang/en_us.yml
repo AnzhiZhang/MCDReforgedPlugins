@@ -6,7 +6,7 @@ bot.help.content: |
   §6!!bot list [--index <index>] [filters]§7Show bot list
   §6!!bot spawn <name> §7Spawn bot
   §6!!bot kill <name> §7Kill bot
-  §6!!bot action <name> [index] §7Execute bot action(s)
+  §6!!bot action <name> [index|action] §7Execute bot action(s)
   §6!!bot tags §7View available tags
   §6!!bot tags <tag> spawn/kill §7Spawn/kill bot(s) with tag
   §6!!bot info <name> §7View bot info
