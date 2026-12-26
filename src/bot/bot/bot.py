@@ -247,8 +247,8 @@ class Bot:
 
     def run_actions(self, index: int = None) -> None:
         """
-        :param index: Index of action. Run all actions if it's None.
         Run actions.
+        :param index: Index of action. Run all actions if it's None.
         """
         # Get run actions.
         run_actions = []
