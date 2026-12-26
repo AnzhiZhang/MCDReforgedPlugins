@@ -10,12 +10,13 @@ from mcdreforged.api.decorator import new_thread
 from mcdreforged.api.types import PluginServerInterface, CommandSource
 from mcdreforged.api.utils.serializer import Serializable
 
-__app: FastAPI
 __is_ready: bool = False
 __mcdr_server: PluginServerInterface
+__config: "PluginConfig"
+
+__app: FastAPI
 __uvicorn_server: Server
 __event_loop: AbstractEventLoop
-__config: "PluginConfig"
 
 __all__ = [
     "COLLECT_EVENT",
