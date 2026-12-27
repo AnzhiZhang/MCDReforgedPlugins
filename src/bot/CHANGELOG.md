@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/bot-v1.3.1...bot-v1.4.0) (2026-12-27)
+
+
+### Features
+
+* **bot:** add custom script command ([783c910](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/783c9102593e64a682c882ae77f9a36f210f53ac))
+* **bot:** add help command and default list ([d1740f4](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/d1740f4d34db27bd67789d58cfbdb7edd7d24c6a))
+* **bot:** add script support ([53a8a58](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/53a8a5863954bcc39ef09468b814f34cdf170fe2)), closes [#274](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/274) [#273](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/273)
+* **bot:** make help list clickable ([a7e4ef9](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/a7e4ef9fa1c14a3f148e432cb7e2cd7dbbde6f55)), closes [#222](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/222)
+* **bot:** split permissions for unsaved bots ([68e72fd](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/68e72fde0bf9f9acf6d1134a9362d366c911f5c4)), closes [#265](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/265)
+* **bot:** support direct action commands ([66e2cba](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/66e2cba45f4e262ad274d1241e6dc5d6494cc023)), closes [#277](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/277)
+
 ## [1.3.1](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/bot-v1.3.0...bot-v1.3.1) (2025-02-07)
 
 
