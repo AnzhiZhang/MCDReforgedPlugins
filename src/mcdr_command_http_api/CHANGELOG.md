@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/mcdr_command_http_api-v1.1.0...mcdr_command_http_api-v1.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **mcdr_command_http_api:** allow fastapi_mcdr 2.x ([aeeee4f](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/aeeee4fce608847fd91760fa2e79405fdc70c3b1))
+
 ## [1.1.0](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/mcdr_command_http_api-v1.0.0...mcdr_command_http_api-v1.1.0) (2026-12-26)
 
 

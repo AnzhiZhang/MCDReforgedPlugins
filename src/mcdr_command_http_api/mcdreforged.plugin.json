@@ -1,6 +1,6 @@
 {
   "id": "mcdr_command_http_api",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "MCDR Command HTTP API",
   "description": {
     "en_us": "Provide an interface for calling MCDR commands via HTTP",
