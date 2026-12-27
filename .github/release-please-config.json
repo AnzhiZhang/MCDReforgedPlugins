@@ -38,6 +38,9 @@
     "src/let_me_click_and_send": {
       "package-name": "let_me_click_and_send"
     },
+    "src/llm_handler": {
+      "package-name": "llm_handler"
+    },
     "src/mcdr_command_http_api": {
       "package-name": "mcdr_command_http_api"
     },

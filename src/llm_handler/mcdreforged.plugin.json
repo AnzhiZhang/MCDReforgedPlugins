@@ -1,0 +1,14 @@
+{
+  "id": "llm_handler",
+  "version": "1.0.0",
+  "name": "LLM Handler",
+  "description": {
+    "en_us": "Parse server output with an LLM",
+    "zh_cn": "使用大语言模型解析服务端输出"
+  },
+  "author": "Andy Zhang",
+  "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/llm_handler",
+  "dependencies": {
+    "mcdreforged": "^2.13.0"
+  }
+}
