@@ -13,7 +13,8 @@ bot.help.content: |
   §6!!bot info <name> §7View bot info
   §6!!bot save <name> [position] [facing] [dimension] §7Save bot
   §6!!bot del <name> §7Delete saved bot
-  §6!!bot config <name> <option> <value> §7onfig bot
+  §6!!bot config <name> <option> <value> §7Config bot
+bot.help.click: §7Click to fill command
 bot.error.permissionDenied: §cPermission denied
 bot.error.illegalDimension: §cDimension §6{0} §cis illegal!
 bot.error.illegalListIndex: §cError list index §6{0}§c！

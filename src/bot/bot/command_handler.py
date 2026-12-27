@@ -1,3 +1,4 @@
+import re
 from enum import Enum
 from typing import TYPE_CHECKING, List, Set, Callable
 
@@ -14,6 +15,8 @@ from bot.script import list_custom_scripts
 
 if TYPE_CHECKING:
     from bot.plugin import Plugin
+
+HELP_COMMAND_PATTERN = re.compile(r'§6(!!bot[^§]*)')
 
 
 class CommandHandler:
@@ -316,9 +319,7 @@ class CommandHandler:
         self.__plugin.server.register_command(
             Literal('!!bot')
             .runs(
-                lambda src: src.reply(
-                    self.__plugin.server.rtr('bot.help.content')
-                )
+                lambda src: src.reply(self.__get_help_text(src))
             )
             .then(make_list_command())
             .then(make_spawn_command())
@@ -340,6 +341,38 @@ class CommandHandler:
 
     def __has_permission(self, src: CommandSource, permission: str) -> bool:
         return src.has_permission(self.__plugin.config.permissions[permission])
+
+    def __get_help_text(self, src: CommandSource) -> RTextList:
+        """
+        Build the help list, lines with a command can be clicked to fill it.
+        """
+        language = src.get_preference().language
+        content = self.__plugin.server.tr(
+            'bot.help.content',
+            _mcdr_tr_language=language
+        )
+        hover = self.__plugin.server.tr(
+            'bot.help.click',
+            _mcdr_tr_language=language
+        )
+
+        text = RTextList()
+        for line in content.splitlines(keepends=True):
+            line_content = line.rstrip('\r\n')
+            match = HELP_COMMAND_PATTERN.search(line_content)
+            if match is None:
+                text.append(line)
+                continue
+            text.append(
+                RText(line_content)
+                .c(
+                    RAction.suggest_command,
+                    ' '.join(match.group(1).split()[:2]) + ' '
+                )
+                .h(hover),
+                line[len(line_content):]
+            )
+        return text
 
     def __command_list(self, src: CommandSource, ctx: CommandContext):
         show_online = ctx.get('online', 0) > 0

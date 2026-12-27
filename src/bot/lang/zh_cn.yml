@@ -14,6 +14,7 @@ bot.help.content: |
   §6!!bot save <name> [position] [facing] [dimension] §7保存假人
   §6!!bot del <name> §7删除保存的假人
   §6!!bot config <name> <option> <value> §7配置假人
+bot.help.click: §7点击填入指令
 bot.error.permissionDenied: §c权限不足
 bot.error.illegalDimension: §c维度 §6{0} §c不合法！
 bot.error.illegalListIndex: §c错误的列表索引 §6{0}§c！
