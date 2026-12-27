@@ -1,8 +1,11 @@
 bot.help.message: 管理地毯模组假人
 bot.help.message.hover: 点击显示假人列表
+bot.help.message.help: 显示假人指令帮助
+bot.help.message.help.hover: 点击显示帮助
 bot.help.content: |
   -----------------------------------
-  §6!!bot §7查看帮助
+  §6!!bot §7显示假人列表
+  §6!!bot help §7查看帮助
   §6!!bot list [--index <index>] [filters]§7显示假人列表
   §6!!bot spawn <name> §7上线假人
   §6!!bot kill <name> §7下线假人

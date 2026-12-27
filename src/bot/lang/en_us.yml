@@ -1,8 +1,11 @@
 bot.help.message: Manage Carpet mod bots
 bot.help.message.hover: Click to show bot list
+bot.help.message.help: Show help of bot commands
+bot.help.message.help.hover: Click to show help
 bot.help.content: |
   -----------------------------------
-  §6!!bot §7View help
+  §6!!bot §7Show bot list
+  §6!!bot help §7View help
   §6!!bot list [--index <index>] [filters]§7Show bot list
   §6!!bot spawn <name> §7Spawn bot
   §6!!bot kill <name> §7Kill bot

@@ -11,7 +11,9 @@
 
 ## Usage
 
-`!!bot` View help
+`!!bot` Equivalent to `!!bot list`
+
+`!!bot help` View help
 
 `!!bot list [--index <index>] [filters]` Show bot list
 
@@ -153,6 +155,8 @@ Config bot
 ```mermaid
 flowchart LR
     start(!!bot)
+
+    start --> help(help)
 
     start --> list(list)
     list --> list_index["--index &lt;index&gt;"]

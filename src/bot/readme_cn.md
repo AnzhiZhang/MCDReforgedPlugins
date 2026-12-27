@@ -11,7 +11,9 @@
 
 ## 使用方法
 
-`!!bot` 查看帮助
+`!!bot` 等同于 `!!bot list`
+
+`!!bot help` 查看帮助
 
 `!!bot list [--index <index>] [filters]` 显示假人列表
 
@@ -153,6 +155,8 @@ flowchart TD
 ```mermaid
 flowchart LR
     start(!!bot)
+
+    start --> help(help)
 
     start --> list(list)
     list --> list_index["--index &lt;index&gt;"]

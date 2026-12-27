@@ -41,6 +41,11 @@ class CommandHandler:
             )
             return node
 
+        def make_help_command() -> Literal:
+            return Literal('help').runs(
+                lambda src: src.reply(self.__get_help_text(src))
+            )
+
         def make_list_command() -> Literal:
             list_literal = create_subcommand('list').runs(self.__command_list)
             list_literal.then(
@@ -316,11 +321,16 @@ class CommandHandler:
             .c(RAction.run_command, '!!bot list')
             .h(RTextMCDRTranslation('bot.help.message.hover'))
         )
+        self.__plugin.server.register_help_message(
+            '!!bot help',
+            RTextMCDRTranslation('bot.help.message.help')
+            .c(RAction.run_command, '!!bot help')
+            .h(RTextMCDRTranslation('bot.help.message.help.hover'))
+        )
         self.__plugin.server.register_command(
             Literal('!!bot')
-            .runs(
-                lambda src: src.reply(self.__get_help_text(src))
-            )
+            .runs(self.__command_root)
+            .then(make_help_command())
             .then(make_list_command())
             .then(make_spawn_command())
             .then(make_kill_command())
@@ -373,6 +383,14 @@ class CommandHandler:
                 line[len(line_content):]
             )
         return text
+
+    def __command_root(self, src: CommandSource, ctx: CommandContext):
+        # the root node has no requirement, check permission of list here
+        if not self.__has_permission(src, 'list'):
+            src.reply(RTextMCDRTranslation('bot.error.permissionDenied'))
+            return
+
+        self.__command_list(src, ctx)
 
     def __command_list(self, src: CommandSource, ctx: CommandContext):
         show_online = ctx.get('online', 0) > 0
