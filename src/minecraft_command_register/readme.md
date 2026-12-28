@@ -55,14 +55,4 @@
 
 ## 安装指南
 
-### Fabric
-
-安装此插件，并配合 [MCDR Command Fabric](https://modrinth.com/mod/mcdr-command-fabric) 模组使用。
-
-### Forge
-
-Comming soon...
-
-### Bukkit
-
-Comming soon...
+安装此插件，并配合 [MCDR Command Bridge](https://modrinth.com/mod/mcdr-command-bridge) 使用，支持 Fabric、Forge、NeoForge 和 Paper。
