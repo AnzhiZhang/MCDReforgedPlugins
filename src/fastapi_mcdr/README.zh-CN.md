@@ -1,6 +1,6 @@
 # FastAPI
 
-[English](readme.md)
+[English](README.md)
 
 > 提供 HTTP API。
 >

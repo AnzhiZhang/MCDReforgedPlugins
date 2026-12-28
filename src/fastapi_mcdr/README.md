@@ -1,6 +1,6 @@
 # FastAPI
 
-[简体中文](readme_cn.md)
+[简体中文](README.zh-CN.md)
 
 > Provides HTTP API
 >

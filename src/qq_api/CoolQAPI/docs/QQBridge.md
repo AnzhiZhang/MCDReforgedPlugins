@@ -31,7 +31,7 @@
 
 默认值: `/post`
 
-以上接收上报消息的配置与 [readme.md](../readme.md) 对应
+以上接收上报消息的配置与 [README.md](../README.md) 对应
 
 `server_list`
 

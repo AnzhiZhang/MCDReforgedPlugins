@@ -1,43 +1,43 @@
 # Bot
 
-[简体中文](readme_cn.md)
+[English](README.md)
 
-> The best carpet bot manager!
+> 最好用的地毯模组假人管理器！
 
-## Dependencies
+## 依赖
 
 - [MinecraftDataAPI](https://github.com/MCDReforged/MinecraftDataAPI)
 - [MoreCommandNodes](../more_command_nodes)
 
-## Usage
+## 使用方法
 
-`!!bot` Equivalent to `!!bot list`
+`!!bot` 等同于 `!!bot list`
 
-`!!bot help` View help
+`!!bot help` 查看帮助
 
-`!!bot list [--index <index>] [filters]` Show bot list
+`!!bot list [--index <index>] [filters]` 显示假人列表
 
-`!!bot spawn <name>` Spawn bot
+`!!bot spawn <name>` 上线假人
 
-`!!bot kill <name>` Kill bot
+`!!bot kill <name>` 下线假人
 
-`!!bot action <name> [index|action]` Execute bot action(s)
+`!!bot action <name> [index|action]` 执行假人动作
 
-`!!bot script <name> <script>` Run a custom script on bot
+`!!bot script <name> <script>` 对假人执行自定义脚本
 
-`!!bot tags` View available tags
+`!!bot tags` 查看可用标签
 
-`!!bot tags <tag> spawn/kill` Spawn/kill bot(s) with tag
+`!!bot tags <tag> spawn/kill` 上线/下线带有标签的假人
 
-`!!bot info <name>` View bot info
+`!!bot info <name>` 查看假人信息
 
-`!!bot save <name> [position] [facing] [dimension]` Save bot
+`!!bot save <name> [position] [facing] [dimension]` 保存假人
 
-`!!bot del <name>` Delete saved bot
+`!!bot del <name>` 删除保存的假人
 
-`!!bot config <name> <option> <value>` Config bot
+`!!bot config <name> <option> <value>` 配置假人
 
-### Workflow
+### 工作流
 
 ```mermaid
 sequenceDiagram
@@ -55,17 +55,17 @@ sequenceDiagram
 
 ### list
 
-**--index \<index\>**: Page number, e.g. `--index 1`, default is 0
+**--index \<index\>**：页码，例如 `--index 1`，默认为 0
 
-**--online**: Show online bots
+**--online**：显示在线假人
 
-**--saved**: Show saved bots
+**--saved**：显示保存的假人
 
-**--tag \<tag\>**: Filter by tag
+**--tag \<tag\>**：按标签过滤
 
 ### spawn
 
-Spawn bot
+上线假人
 
 ```mermaid
 flowchart TD
@@ -82,46 +82,46 @@ flowchart TD
 
 ### kill
 
-Kill bot
+下线假人
 
 ### action
 
-Execute bot action(s)
+执行假人动作
 
-`!!bot action <name>` Execute all stored actions
+`!!bot action <name>` 执行保存的全部动作
 
-`!!bot action <name> <index>` Execute the stored action at the index, starting from 0
+`!!bot action <name> <index>` 执行指定索引的已保存动作，索引从 0 开始
 
-`!!bot action <name> <action>` Execute an action directly without storing it, equivalent to `/player <name> <action>`
+`!!bot action <name> <action>` 直接执行动作，无需事先保存，等同于执行 `/player <name> <action>`
 
-Examples:
+例如：
 
 - `!!bot action foo use once`
 - `!!bot action foo attack interval 12`
 
-If the argument is an integer, it is treated as `index`
+如果参数是整数，会被视为 `index`
 
 ### script
 
-Run a [custom script](#custom-scripts) on an online bot, e.g. `!!bot script foo farm`
+对在线的假人执行[自定义脚本](#自定义脚本)，例如 `!!bot script foo farm`
 
 ### tags
 
-View available tags and spawn/kill bot(s) with tag
+查看可用标签和上线/下线带有标签的假人
 
-`!!bot tags` View available tags
+`!!bot tags` 查看可用标签
 
-`!!bot tags <tag> spawn` Spawn bot(s) with tag
+`!!bot tags <tag> spawn` 上线带有标签的假人
 
-`!!bot tags <tag> kill` Kill bot(s) with tag
+`!!bot tags <tag> kill` 下线带有标签的假人
 
 ### info
 
-View bot info
+查看假人信息
 
 ### save
 
-Save bot
+保存假人
 
 ```mermaid
 flowchart TD
@@ -142,15 +142,15 @@ flowchart TD
 
 ### del
 
-Delete saved bot
+删除保存的假人
 
-After deletion, the bot will be backed up to the `botBin.json` file in the data directory. If you delete it by mistake, you can use it for manual recovery.
+删除后会备份假人到数据目录中的 `botBin.json` 文件。如果发生误删，可以用于手动恢复。
 
 ### config
 
-Config bot
+配置假人
 
-### Full Command Tree
+### 完整指令树
 
 ```mermaid
 flowchart LR
@@ -222,40 +222,40 @@ flowchart LR
     config_name_tags --> config_name_tags_clear[clear]
 ```
 
-## Script
+## 脚本
 
-Scripts are text files edited by server admins under `config/bot/scripts/`. They are read on each run, changes take effect without reloading the plugin.
+脚本为文本文件，由服务器管理员直接编辑，放在 `config/bot/scripts/` 下。每次执行时重新读取，修改后无需重载插件。
 
-### Custom scripts
+### 自定义脚本
 
-Shared by all bots, located at `config/bot/scripts/<script>.txt`. Run with `!!bot script <name> <script>`, without the `.txt` extension. Script names cannot contain spaces.
+所有假人共用，路径为 `config/bot/scripts/<脚本名>.txt`，使用 `!!bot script <name> <script>` 执行，无需填写 `.txt` 后缀，脚本名不能包含空格。
 
-For example, `!!bot script foo farm` runs `config/bot/scripts/farm.txt`. The result is replied when the script finishes. The script stops if the bot goes offline.
+例如，`!!bot script foo farm` 会执行 `config/bot/scripts/farm.txt`。脚本执行完毕后会回复结果，如果假人中途下线，脚本会停止。
 
-### Trigger scripts
+### 触发脚本
 
-Run automatically for a single bot, located in `config/bot/scripts/<bot_name>/`. The directory name is the full bot name, e.g. `bot_foo`.
+为单个假人自动执行，放在 `config/bot/scripts/<假人名>/` 下，目录名为假人的完整名称，例如 `bot_foo`。
 
-| File | When |
+| 文件 | 触发时机 |
 | - | - |
-| `spawn.txt` | After bot spawns |
-| `before_kill.txt` | Before bot is killed |
+| `spawn.txt` | 假人上线后 |
+| `before_kill.txt` | 假人下线前 |
 
-### Syntax
+### 语法
 
-One statement per line:
+每行一条语句：
 
-| Statement | Description |
+| 语句 | 说明 |
 | - | - |
-| `<action>` | Run action, same as `/player <name> <action>` |
-| `wait <seconds>` | Wait some seconds, decimals allowed |
-| `for <count>` ... `end` | Repeat lines, `count` must be a positive integer, can be nested |
-| `# ...` | Comment |
+| `<action>` | 执行动作，等同于 `/player <name> <action>` |
+| `wait <seconds>` | 等待若干秒，支持小数 |
+| `for <count>` ... `end` | 重复执行，`count` 为正整数，可嵌套 |
+| `# ...` | 注释 |
 
-Blank lines and leading spaces are ignored. Keywords are lowercase. Example:
+空行和行首空格会被忽略，关键字均为小写。例如：
 
 ```text
-# Use the item 3 times, then jump twice, and repeat all of them
+# 使用物品 3 次，然后跳跃 2 次，并将以上全部重复一遍
 for 2
     for 3
         use once
@@ -267,61 +267,61 @@ for 2
 end
 ```
 
-The whole script is checked before running. If it is invalid or cannot be read, the entire script is skipped, with a warning logged for trigger scripts or an error replied for custom scripts. For `before_kill.txt`, the bot will still be killed as usual.
+执行前会检查整个脚本，如果脚本有误或无法读取，会跳过整个脚本。触发脚本会在日志中输出警告，自定义脚本会回复错误信息。对于 `before_kill.txt`，假人仍会正常下线。
 
-`wait` and `for` only work in scripts, not in stored actions or `!!bot action`.
+`wait` 和 `for` 仅支持脚本，不能用于动作列表或 `!!bot action`。
 
-## Config
+## 配置
 
 ### gamemode
 
-Default: `survival`
+默认值: `survival`
 
-Game mode of bot
+生成假人的游戏模式
 
 ### force_gamemode
 
-Default: `false`
+默认值: `false`
 
-Forcing all bots to use the game mode configured by `gamemode`, if `false`, only saved bots will use the game mode configured by `gamemode`.
+是否强制所有假人使用 `gamemode` 配置的游戏模式，如果为 `false`，只有已保存的假人会使用 `gamemode` 配置的游戏模式。
 
 ### name_prefix
 
-Default: `bot_`
+默认值: `bot_`
 
-Prefix of bot name
+假人名称前缀
 
 ### name_suffix
 
-Default: None
+默认值: 无
 
-Suffix of bot name
+假人名称后缀
 
 ### post_join_delay
 
-Default: `0`
+默认值: `0`
 
-Delay time (seconds) for processing after bot joined. If you are using a non-vanilla server, you may need to adjust this value.
+假人上线后延迟处理的时间（秒），如果您使用非原版服务端，可能需要调整该值。
 
 ### permissions
 
-Minimum permission to use corresponding command
+使用对应指令的最低权限
 
-`spawn` and `kill` are the base permissions of the corresponding commands, and are sufficient for saved bots. For unsaved bots, the following extra permissions can be configured:
+`spawn` 和 `kill` 为对应指令的基础权限，对于已保存的假人仅需该权限。对于未保存的假人，可以设置以下额外权限：
 
-- `spawn_unsaved`: Spawn an unsaved bot, including spawning by tag
-- `kill_unsaved`: Kill an unsaved bot, including killing by tag
+- `spawn_unsaved`：上线未保存的假人（包括通过标签上线）
+- `kill_unsaved`：下线未保存的假人（包括通过标签下线）
 
 ## FastAPI MCDR
 
-The plugin supports the [FastAPI MCDR](../fastapi_mcdr) plugin (>=2.0.0). After installing the FastAPI MCDR plugin, the plugin will automatically register endpoints. You can view the API definition through FastAPI.
+该插件支持 [FastAPI MCDR](../fastapi_mcdr) 插件（>=2.0.0），当安装 FastAPI MCDR 插件后，该插件会自动注册端点，您可以通过 FastAPI 查看接口定义。
 
-Python packages required:
+Python 包要求：
 
 ```text
 pydantic>=2.0
 ```
 
-You can use this feature to implement external control, such as a web page for managing bots:
+您可以利用该功能实现外部控制，例如一个管理假人的网页：
 
-![webpage to manage bots](https://github.com/user-attachments/assets/508689c3-a7d0-4280-ac3d-e9812d32c289)
+![管理假人的网页](https://github.com/user-attachments/assets/508689c3-a7d0-4280-ac3d-e9812d32c289)

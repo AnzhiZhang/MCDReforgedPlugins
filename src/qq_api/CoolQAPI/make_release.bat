@@ -17,7 +17,7 @@ rd /s /q QQBridge\logs
 del QQBridge\config.yml
 
 REM Readme, requirements, LICENSE
-copy readme.md release\%name%-%ver%\readme.md
+copy README.md release\%name%-%ver%\README.md
 copy requirements.txt release\%name%-%ver%\requirements.txt
 copy LICENSE release\%name%-%ver%\LICENSE
 

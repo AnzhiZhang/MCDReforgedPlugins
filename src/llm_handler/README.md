@@ -1,6 +1,6 @@
 # LLM Handler
 
-[简体中文](readme_cn.md)
+[简体中文](README.zh-CN.md)
 
 > Parse server output with an LLM.
 

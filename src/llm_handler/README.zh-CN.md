@@ -1,6 +1,6 @@
 # LLM Handler
 
-[English](readme.md)
+[English](README.md)
 
 > 使用大语言模型解析服务端输出。
 
